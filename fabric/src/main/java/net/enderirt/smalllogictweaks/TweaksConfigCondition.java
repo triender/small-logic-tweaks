@@ -6,7 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.core.HolderGetter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,9 +33,9 @@ public record TweaksConfigCondition(String key) implements ResourceCondition {
         return TYPE;
     }
 
-    // Tùy thuộc vào phiên bản Fabric, tham số ở đây có thể là RegistryInfoLookup hoặc HolderLookup.Provider
+    // Fabric API cho MC 26.4 (resource-conditions-api 7.x) đổi tham số từ RegistryOps.RegistryInfoLookup sang HolderGetter.Provider
     @Override
-    public boolean test(RegistryOps.RegistryInfoLookup registryLookup) {
+    public boolean test(HolderGetter.Provider registryLookup) {
         return ConfigFlags.isEnabled(this.key);
     }
 }

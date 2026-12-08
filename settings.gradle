@@ -20,4 +20,6 @@ rootProject.name = 'small-logic-tweaks'
 // [EN] common: loader-neutral code (Minecraft + Mixin only). Each loader module compiles common's sources into its own jar.
 include 'common'
 include 'fabric'
-include 'neoforge'
+// [VI] TẠM THỜI: chưa có NeoForge cho 26.4, bật lại khi có bản (xem PORT_26.4.md).
+// [EN] TEMPORARY: no NeoForge build for 26.4 yet; re-enable once one exists (see PORT_26.4.md).
+// include 'neoforge'
