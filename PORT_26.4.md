@@ -9,9 +9,9 @@ Tài liệu này tổng hợp các thay đổi của Minecraft Java 26.4 ("Deep 
 
 ## 1. Tình trạng phát hành
 
-26.4 **chưa phát hành chính thức**. Bản phát hành mới nhất vẫn là 26.3. Mojang cho biết nếu không có lỗi nghiêm trọng, RC1 sẽ trở thành bản 26.4.
+**26.4 đã phát hành ngày 08/12/2026.** Bản này xuất hiện trên manifest của Mojang (`version_manifest_v2.json`) vào khoảng 16:03 UTC (23:03 UTC+7). Trước đó, ngày 07/12/2026, Mojang ra thêm `26.4-rc-2` chỉ để sửa MC-313023 (phá khối nhanh hơn dự kiến).
 
-**Ngày phát hành dự kiến: 08/12/2026**, theo xác nhận của người bảo trì ngày 05/12/2026. Các ghi chú bản vá ở trên không nêu ngày này.
+Fabric API `0.169.2+26.4` (đăng ngày 07/12/2026) được gắn nhãn `26.4` trên Modrinth vào khoảng 16:25 UTC cùng ngày. Không có bản dựng mới riêng cho bản phát hành.
 
 | Bản dựng | Ngày | Data pack | Resource pack |
 | :--- | :--- | :---: | :---: |
@@ -140,7 +140,7 @@ Phạm vi hiện tại: chỉ port, **chưa thêm tính năng mới**.
 - [x] Sửa lỗi biên dịch duy nhất: Fabric API cho 26.4 (`fabric-resource-conditions-api-v1` 7.x) đổi chữ ký `ResourceCondition#test` từ `RegistryOps.RegistryInfoLookup` sang `HolderGetter.Provider`. Đã cập nhật [TweaksConfigCondition.java](fabric/src/main/java/net/enderirt/smalllogictweaks/TweaksConfigCondition.java). Module `common` biên dịch được mà không cần sửa gì.
 - [x] `./gradlew :common:test`: 41/41 bài đạt.
 - [x] `./gradlew :fabric:runGameTestServer` với `-Dslt.mixinAudit=true`: 57/57 bài đạt, `[Mixin audit] PASSED: all mixin targets applied.` Kết quả này mới xác nhận cho Fabric, chưa có cho NeoForge.
-- [ ] **Ngày 08/12/2026**: đổi `minecraft_version=26.4`, `mod_version=1.6.1-mc26.4`, chọn `fabric_api_version` dựng cho bản `26.4`, đổi `fabric.mod.json` về `"~26.4"`. Sau bước này, tên nhánh mới khớp với `minecraft_version`, đúng quy tắc mà `scripts/deploy.ps1` kiểm tra.
+- [x] **Ngày 08/12/2026**: đổi `minecraft_version=26.4`, `mod_version=1.6.1-mc26.4`, `fabric_api_version=0.169.2+26.4`, đổi `fabric.mod.json` về `"~26.4"`. Sau bước này, tên nhánh mới khớp với `minecraft_version`, đúng quy tắc mà `scripts/deploy.ps1` kiểm tra.
 - [ ] Khi bật lại NeoForge, lưu ý `neoforge.mods.toml` lấy `${minecraft_range}` do [neoforge/build.gradle](neoforge/build.gradle) tự tính từ `minecraft_version` bằng cách ép phần sau dấu chấm thứ nhất sang số nguyên. Với `26.4-rc-1`, phép ép `"4-rc-1" as int` sẽ lỗi ngay ở bước cấu hình Gradle. Bước này chạy cho mọi module, nên kể cả `./gradlew :fabric:compileJava` cũng sẽ thất bại. Hai cách xử lý: tạm bỏ `neoforge` khỏi `settings.gradle` trên nhánh port cho đến khi có bản `26.4` chính thức, hoặc sửa cách tính để cắt phần hậu tố từ dấu `-` trở đi. Nếu sửa `build.gradle`, cần đồng bộ sang các nhánh khác theo quy ước trong `KNOWLEDGE.md`.
 - [ ] Thử thủ công: Timber với cây sát nhau, nấu ăn trên lửa, chai nước trên concrete powder.
 - [ ] Đợi NeoForge ra bản 26.4, sau đó bật loader `neoforge` cho nhánh này.
