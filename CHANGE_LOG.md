@@ -17,7 +17,8 @@
 * **Config Validation Hardening:** Added null-safety and `[1, 72000]` tick range clamping for `magmaCookTimes` entries in `SmallLogicTweaksConfig` during loading and validation.
 
 ### ⚙️ Changed
-* **NeoForge & Quilt Platform Support:** Upgraded NeoForge target from `26.3.0.43-beta` to stable `26.3.0.103`, enabled Quilt (`0.30.2+`) and NeoForge `26.3` release distribution, and standardized per-loader release version suffixes (`-fabric` / `-neoforge`).
+* **[Only for 26.4] Minecraft 26.4 Support:** Ported to Minecraft 26.4 (Fabric Loader `0.20.1`, Fabric API `0.169.2+26.4`). The 26.4 build ships for **Fabric only**; Quilt and NeoForge builds will follow once those loaders support Minecraft 26.4.
+* **[Only for 26.3] NeoForge & Quilt Platform Support:** Upgraded NeoForge target from `26.3.0.43-beta` to stable `26.3.0.103`, enabled Quilt (`0.30.2+`) and NeoForge `26.3` release distribution, and standardized per-loader release version suffixes (`-fabric` / `-neoforge`).
 * **Automated Testing:** Added standalone two-phase pipeline `scripts/test_clean_removal.ps1` to automatically verify clean mod removal and world integrity on both Fabric Loader and pure Vanilla servers, alongside expanded GameTest and unit test coverage for disabled tweaks, Adventure mode, Poisonous Potato composting/brewing behavior, and client config sync state.
 * **Documentation & Standards:** Renamed `CLAUDE.md` to `KNOWLEDGE.md`, updated `README.md` mechanics, compatibility, and roadmap notes, and established project-wide English-first documentation standards in `.agents/AGENTS.md`.
 
